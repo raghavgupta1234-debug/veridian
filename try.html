@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veridian: The Future in Focus</title>
+    <!-- Google Fonts for 'Inter' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for vector graphics -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #020617; /* slate-950 */
+            --bg-secondary: #0f172a; /* slate-900 */
+            --bg-tertiary: #1e293b; /* slate-800 */
+            --text-primary: #f1f5f9; /* slate-100 */
+            --text-secondary: #94a3b8; /* slate-400 */
+            --accent-color: #06b6d4; /* cyan-500 */
+            --accent-hover: #0891b2; /* cyan-600 */
+            --star-color: #facc15; /* yellow-400 */
+            --star-inactive: #4b5563; /* gray-600 */
+        }
+        
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Header/Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1;
+        }
+
+        .tagline {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link, .rate-btn {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .rate-btn {
+            background-color: var(--accent-hover);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .rate-btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none; /* Hide on larger screens */
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(6, 182, 212, 0.1), transparent 70%);
+            animation: pulse 15s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.2); opacity: 0.2; }
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-heading {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            line-height: 1.2;
+        }
+
+        .hero-heading .accent-text {
+            color: var(--accent-color);
+        }
+        
+        .hero-subheading {
+            margin-top: 1rem;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            margin-top: 2rem;
+            display: inline-block;
+            background-color: var(--accent-hover);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-cta:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- Features Section --- */
+        .features {
+            background-color: var(--bg-secondary);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subheading {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-tertiary);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--bg-tertiary);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* --- Rating Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--bg-tertiary);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 500px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .star-icon {
+            cursor: pointer;
+            width: 2rem;
+            height: 2rem;
+            fill: none;
+            color: var(--star-inactive);
+            transition: color 0.2s;
+        }
+        
+        .star-icon.filled {
+            fill: var(--star-color);
+            color: var(--star-color);
+        }
+
+        .rating-form textarea {
+            width: 100%;
+            height: 8rem;
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .rating-form textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.3);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background-color: var(--accent-hover);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+                order: 2;
+                margin-left: auto;
+            }
+            .hero-heading {
+                font-size: 2.5rem;
+            }
+            .hero-subheading {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header/Navigation -->
+    <header>
+        <nav class="container navbar">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-zap text-cyan-400"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <h1 class="logo-text">
+                    Veridian
+                    <span class="tagline">the future in focus</span>
+                </h1>
+            </div>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Features</a>
+                <button id="rate-button" class="rate-btn">Rate Our Project</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h2 class="hero-heading">
+                    Experience the world with <span class="accent-text">Veridian</span>.
+                </h2>
+                <p class="hero-subheading">
+                    The next generation of AI smart glasses, designed to seamlessly blend the digital world with your reality.
+                </p>
+                <a href="#features" class="hero-cta">Explore Our Vision</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <h3 class="section-heading">Advanced Features</h3>
+                <p class="section-subheading">Redefine your reality with our cutting-edge technology.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-sparkles feature-icon"><path d="M9.91 1.76l4.63 9.45 10.45 1.51-7.58 7.36 1.79 10.45-9.3-4.88-9.3 4.88 1.79-10.45-7.58-7.36 10.45-1.51z"/></svg>
+                        <h4 class="feature-title">AI-Powered Assistant</h4>
+                        <p class="feature-description">Seamlessly integrated AI for real-time information, tasks, and translations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-eye feature-icon"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <h4 class="feature-title">Augmented Reality</h4>
+                        <p class="feature-description">Overlay digital information onto the real world with crystal-clear clarity.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-mic feature-icon"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                        <h4 class="feature-title">Intuitive Voice Control</h4>
+                        <p class="feature-description">Control everything hands-free with advanced natural language processing.</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-battery-charging feature-icon"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M2 7h12v10H2V7Z"/><path d="M7 12h4"/><path d="M17 10h1"/><path d="M17 14h1"/></svg>
+                        <h4 class="feature-title">All-Day Battery</h4>
+                        <p class="feature-description">A single charge provides power for an entire day of continuous use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Veridian. All rights reserved.</p>
+            <p>A school project by the team behind Edith Glasses.</p>
+        </div>
+    </footer>
+
+    <!-- Rating Modal -->
+    <div id="rating-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Rate Veridian</h3>
+                <button class="close-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-x"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">We'd love to hear your thoughts on our project!</p>
+            <form id="rating-form" class="rating-form">
+                <div class="rating-stars" data-rating="0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></polygon></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></polygon></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></polygon></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></polygon></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></polygon></svg>
+                </div>
+                <textarea placeholder="Share your feedback..."></textarea>
+                <button type="submit" class="submit-btn">Submit Rating</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('rating-modal');
+            const rateButton = document.getElementById('rate-button');
+            const closeButton = modal.querySelector('.close-btn');
+            const starContainer = modal.querySelector('.rating-stars');
+            const form = modal.querySelector('#rating-form');
+            let currentRating = 0;
+
+            // Open the modal
+            rateButton.addEventListener('click', () => {
+                modal.classList.add('active');
+            });
+
+            // Close the modal
+            closeButton.addEventListener('click', () => {
+                modal.classList.remove('active');
+                // Reset rating when closing
+                setRating(0);
+            });
+
+            // Close modal if clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    modal.classList.remove('active');
+                    setRating(0);
+                }
+            });
+
+            // Function to set the visual rating based on a number
+            const setRating = (rating) => {
+                const stars = starContainer.querySelectorAll('.star-icon');
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add('filled');
+                    } else {
+                        star.classList.remove('filled');
+                    }
+                });
+                starContainer.dataset.rating = rating;
+                currentRating = rating;
+            };
+
+            // Handle star clicks
+            starContainer.addEventListener('click', (e) => {
+                const clickedStar = e.target.closest('.star-icon');
+                if (clickedStar) {
+                    const stars = [...starContainer.querySelectorAll('.star-icon')];
+                    const rating = stars.indexOf(clickedStar) + 1;
+                    setRating(rating);
+                }
+            });
+
+            // Handle star hovers for visual feedback
+            starContainer.addEventListener('mouseover', (e) => {
+                const hoveredStar = e.target.closest('.star-icon');
+                if (hoveredStar) {
+                    const stars = [...starContainer.querySelectorAll('.star-icon')];
+                    const hoverRating = stars.indexOf(hoveredStar) + 1;
+                    setRating(hoverRating);
+                }
+            });
+            
+            starContainer.addEventListener('mouseout', () => {
+                setRating(currentRating); // Revert to the last clicked rating
+            });
+
+            // Handle form submission
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const feedbackText = form.querySelector('textarea').value;
+                const ratingValue = starContainer.dataset.rating;
+
+                if (ratingValue > 0) {
+                    alert(`Thank you for your rating of ${ratingValue} stars! Your feedback: "${feedbackText}"`);
+                    // Here you would typically send this data to a backend server.
+                    // Since it's a school project, we'll just show the alert.
+                    modal.classList.remove('active');
+                    setRating(0); // Reset for next time
+                    form.reset(); // Clear the form
+                } else {
+                    alert("Please select a star rating before submitting.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
